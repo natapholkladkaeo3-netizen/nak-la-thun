@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นักล่าทุน</title>
+<meta name="description" content="รวมประกาศทุนวิจัยภาครัฐไทย เรียงตามวันที่เหลือก่อนปิดรับจากมากไปน้อย ค้นหา กรอง และติดตามทุนที่สนใจได้">
+<meta property="og:title" content="นักล่าทุน">
+<meta property="og:description" content="รวมประกาศทุนวิจัยภาครัฐไทยที่ยังเปิดรับ เรียงตามวันที่เหลือก่อนปิดรับ">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a38);--ink:light-dark(#0a2550,#eef5ff);--mute:light-dark(#4c6080,#a9bfdd);--line:light-dark(#d3dfec,#244069);--blue:light-dark(#0a2a5c,#fdb515);--on:light-dark(#fff,#0a2550);--bar:#fdb515;--lane:light-dark(#e4eef8,#16305a);--hot:light-dark(#d23a0c,#ff8a5c);--link:light-dark(#0b4a9e,#8fcbff);--new:#fdb515;--sky:light-dark(#c9e8fc,#12396f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Anuphan,"Noto Sans Thai","Leelawadee UI",Thonburi,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+a{color:var(--link)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sky);color:var(--ink);border-bottom:10px solid #fdb515;padding-block:clamp(16px,2.5vw,28px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 16px}.tt{grid-column:1/-1;grid-row:2}.top #sub{grid-column:2;grid-row:1}
+@media(orientation:landscape),(min-width:640px){.top{grid-template-columns:auto minmax(0,1fr) auto}.tt{grid-column:2;grid-row:1;align-self:center}.top #sub{grid-column:3}header .tt h1,header .tt p{margin:0}header .tt h1{line-height:1.35}header .tt p{line-height:1.4}}
+.top img{display:block;width:max(15vw,104px);height:auto}
+.fit{width:max-content;white-space:nowrap;transform-origin:0 0}
+header h1{font-size:27px;line-height:1.4;font-weight:700;margin:8px 0 0}
+header p{font-size:11.5px;margin:2px 0 0}
+.sum{display:flex;gap:1.2em;margin-top:8px;font-size:11px}
+.sum div{line-height:1.5}.sum b{font-size:1.5em;font-weight:700;margin-right:.3em}
+#sub{position:relative;height:24px;padding:0 4px;font-size:12px;line-height:1;border:1px solid var(--blue);border-radius:4px;background:var(--blue);color:var(--on);font-weight:700;cursor:pointer}#sub::after{content:"";position:absolute;inset:-10px}#sub[aria-pressed=true]{background:transparent;color:var(--ink)}
+#fresh{background:#fdb515;color:#0a2550}#fresh .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}#fresh ul{margin:2px 0 0;padding-left:20px}#fresh button{min-height:44px;padding:6px 18px;border:2px solid #0a2550;border-radius:6px;background:none;font-weight:600;cursor:pointer}
+fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 14px}legend{font-weight:600;margin-bottom:4px}dialog fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}dialog fieldset input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--blue)}
+</style>
+<header><div class="w" id="hw">
+<div class="top"><img src="logo.webp" width="1200" height="812" alt="นักล่าทุน ค้นหาโอกาส สร้างคุณค่า เพื่อสังคมไทยที่ดีกว่า"><button id="sub" aria-pressed="false">Subscribe</button>
+<div class="tt"><h1 class="fit" data-m="44">ทุนวิจัยภาครัฐที่ยังเปิดรับ</h1>
+<p class="fit" data-m="22">เรียงจากทุนที่เหลือเวลามากที่สุดไปน้อยที่สุด นับจากวันนี้ <span id="today"></span></p></div></div>
+<div class="sum fit" data-m="12">
+<div><b id="nOpen">–</b>ทุนที่เปิดรับอยู่</div>
+<div><b id="nNew">–</b>ประกาศใน 14 วันที่ผ่านมา</div>
+<div><b id="nSoon">–</b>ปิดรับภายใน 14 วัน</div>
+</div>
+</div></header>
+<section id="fresh" aria-live="polite" hidden><div class="w"><div id="freshT"></div><button id="ack">รับทราบ</button></div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr) auto;gap:10px;padding-top:22px}
+.tools input,.tools select,dialog input,dialog textarea{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--mute);border-radius:6px;background:var(--bg)}
+.tools label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{min-height:46px;padding:8px 18px;border:0;border-radius:6px;background:var(--blue);color:var(--on);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.q{background:none;color:var(--link);border:1px solid var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;min-height:46px;padding:6px 0;cursor:pointer;color:var(--mute)}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--hot)}
+.tools{gap:6px;padding-top:14px;max-width:660px}.tools input,.tools select,.tools .btn{height:28px;min-height:0;padding:0 8px;font-size:12px;line-height:1.4;border-radius:4px}.tools select{padding-right:2px}.tools .btn{padding:0 11px}.tabs{margin-top:8px;flex-wrap:nowrap;gap:22px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;font-size:min(12.8px,3.25vw);min-height:40px;white-space:nowrap}
+@media(max-width:560px){.tabs{gap:5px;justify-content:space-between}}
+@media(max-width:560px){.tools{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.tools label:first-child{grid-column:1/3}.tools .btn{grid-column:3;grid-row:1}.tools label:nth-child(3){grid-column:2/4}}
+</style>
+<main class="w">
+<div class="tools">
+<label><span>ค้นหา</span><input id="q" type="search" placeholder="ค้นหาชื่อทุน หัวข้อ หรือหน่วยงาน"></label>
+<label><span>หน่วยงาน</span><select id="ag"><option value="">ทุกหน่วยงาน</option></select></label>
+<label><span>เรียงลำดับ</span><select id="so"><option value="d">เหลือมากไปน้อย</option><option value="a">เหลือน้อยไปมาก</option></select></label>
+<button class="btn" id="add">เพิ่มประกาศ</button>
+</div>
+<div class="tabs" id="tabs"></div>
+
+<style>
+#hunt{margin:12px 0 0;font-size:14px;color:var(--mute)}#hunt:empty{display:none}
+#list{list-style:none;margin:0;padding:0}
+#list>li{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.lane{height:14px;background:var(--lane)}.lane i{display:block;height:100%;min-width:4px;background:var(--bar)}
+.hot .lane i{background:var(--hot)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 24px;margin-top:12px}
+.d{line-height:1.2}.d b{font-size:54px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.d span{font-size:18px;font-weight:600;margin-left:6px}.d small{display:block;font-size:14px;color:var(--mute);line-height:1.5}
+.hot .d b,.hot .d span{color:var(--hot)}
+.shut .d b{font-size:24px;color:var(--mute);line-height:1.5}
+#list h2{font-size:20px;line-height:1.5;font-weight:600;margin:0}
+#list p{margin:4px 0 0;max-width:72ch}
+.ag{color:var(--mute)}
+.f{display:flex;flex-wrap:wrap;gap:2px 24px;margin:8px 0 0}.f div{display:flex;flex-wrap:wrap;gap:0 6px}.f dt{color:var(--mute)}.f dd{margin:0;font-weight:500}
+.tag{display:inline-block;background:var(--new);color:#0a2550;font-size:14px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:3px;margin-right:8px;vertical-align:2px}
+.warn{color:var(--hot);font-weight:500}
+.act{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}.act a,.act button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.star{align-self:start;min-width:44px;min-height:44px;background:none;border:0;cursor:pointer;color:var(--mute);padding:8px}
+.star svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.star[aria-pressed=true]{color:var(--hot)}.star[aria-pressed=true] svg{fill:currentColor}
+#none{padding:48px 0;font-size:18px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.d{grid-column:1;grid-row:1}.star{grid-column:2;grid-row:1}.body{grid-column:1/-1;grid-row:2}}
+</style>
+<p id="hunt" role="status"></p>
+<ul id="list"></ul>
+<p id="none" hidden>ไม่พบประกาศที่ตรงกับเงื่อนไข ลองล้างคำค้นหรือเปลี่ยนแท็บ</p>
+
+<style>
+.ic{width:56px;height:56px;border-radius:50%;border:3px solid #fdb515;display:block;margin-bottom:10px}
+footer{background:var(--lane);margin-top:48px;padding-block:32px}footer h2{font-size:22px;margin:0 0 6px;line-height:1.4}footer p{margin:0 0 10px;max-width:72ch}footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 24px}footer li a{display:inline-flex;min-height:44px;align-items:center}
+dialog{width:min(580px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:10px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0a0d24b3}
+dialog h2{margin:0 0 12px;font-size:24px;line-height:1.4}dialog form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}dialog label{font-weight:500}dialog .x{grid-column:1/-1}dialog .x.r{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:480px){dialog label{grid-column:1/-1}}
+</style>
+</main>
+<footer><div class="w">
+<img class="ic" src="icon.png" alt="">
+<h2>ข้อมูลตรวจสอบล่าสุด <span id="chk">16 ธ.ค. 2569</span></h2>
+<p>จำนวนวันคำนวณใหม่ทุกครั้งที่เปิดหน้า ตามเวลาประเทศไทย ส่วนรายการประกาศค้นจากเว็บต้นทางวันละครั้งเมื่อมีผู้เปิดเว็บ หากวันที่ด้านบนเก่ากว่าเมื่อวาน แสดงว่ารอบล่าสุดยังไม่สำเร็จ รายการยังไม่ครบทุกหน่วยงานของรัฐ หน่วยงานอาจขยายหรือเลื่อนกำหนดได้ และต้นสังกัดมักปิดรับภายในก่อนวันจริง โปรดยืนยันกับประกาศต้นทางก่อนยื่น</p>
+<ul>
+<li><a href="https://nriis.go.th/home/news/?t=2">ข่าวทุนวิจัย NRIIS</a></li>
+<li><a href="https://research.psu.ac.th/news/research-fund/">ข่าวทุน ม.สงขลานครินทร์</a></li>
+<li><a href="https://ripo.kmutt.ac.th/category/grant/other-grant/">ข่าวทุน มจธ.</a></li>
+</ul>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">เพิ่มประกาศ</h2>
+<p>ประกาศที่เพิ่มเองเก็บไว้ในเบราว์เซอร์เครื่องนี้ ผู้อื่นจะไม่เห็น</p>
+<form id="fm">
+<label class="x">ชื่อทุน<input id="f-t" required maxlength="300"></label>
+<label>หน่วยงาน<input id="f-a" required maxlength="120" list="agl"></label>
+<label>วงเงิน<input id="f-b" maxlength="120" placeholder="เช่น ไม่เกิน 1,000,000 บาท"></label>
+<label>วันที่ประกาศ (ปี ค.ศ.)<input id="f-p" type="date"></label>
+<label>วันปิดรับ (ปี ค.ศ.)<input id="f-c" type="date" required></label>
+<label>เวลาปิดรับ<input id="f-h" type="time" value="16:30" required></label>
+<label>ลิงก์ประกาศ<input id="f-u" type="url" pattern="https://.*" placeholder="https://"></label>
+<label class="x">หมายเหตุ<textarea id="f-n" rows="2" maxlength="600"></textarea></label>
+<p class="x warn" id="msg" role="status" hidden></p>
+<div class="x r"><button class="btn" id="save">บันทึก</button><button class="btn q" type="button" id="cancel">ยกเลิก</button><button class="btn q" type="button" id="del" hidden>ลบประกาศนี้</button></div>
+</form><datalist id="agl"></datalist></dialog>
+
+<dialog id="sd" aria-labelledby="sh"><img class="ic" src="icon.png" alt=""><h2 id="sh">Subscribe ประกาศใหม่</h2>
+<p>เมื่อเปิดแอพครั้งต่อไป แถบด้านบนจะบอกว่ามีทุนใดเพิ่มเข้ามาตั้งแต่ครั้งก่อน หน้านี้ส่งอีเมลหรือแจ้งเตือนเข้ามือถือผู้ชมไม่ได้ การตั้งค่านี้เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+<form id="sf"><fieldset class="x" id="sa"></fieldset><p class="x warn" id="sm" role="status" hidden></p><div class="x r"><button class="btn" id="sok">Subscribe</button><button class="btn q" type="button" id="sx">ปิด</button><button class="btn q" type="button" id="un" hidden>ยกเลิก Subscribe</button></div></form></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+// ข้อมูลสดจาก Google Sheet ถ้าโหลดไม่ได้จะใช้ data.js แทน
+const SHEET='1iK6zi1CcizxIJczcIhgfICkuT9-glfixaoQJiWWi82I';
+let BASE=window.GRANTS?.items||[];
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAY=864e5,isD=s=>/^\d{4}-\d\d-\d\d/.test(s||'');
+const bkk=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
+const th=new Intl.DateTimeFormat('th-TH-u-ca-buddhist',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+const num=s=>Date.parse(s.slice(0,10)+'T00:00Z'),show=s=>th.format(num(s)).replace(/พ\.ศ\.\s*/,'');
+const today=()=>num(bkk.format(new Date()));
+let mine=[],feed=[],sub=null,uid=null,db=null,tab='open',edit=null,stars=[];
+try{stars=JSON.parse(localStorage.getItem('grant-stars'))||[]}catch{}
+const TABS=[['open','เปิดรับอยู่'],['new','เพิ่งประกาศ'],['star','ติดตามไว้'],['shut','ปิดรับแล้ว'],['all','ทั้งหมด']];
+const calc=()=>{const n=today(),now=Date.now();const m=new Map(BASE.map(x=>[x.id,x]));for(const x of feed)m.set(x.id,{...m.get(x.id),...x});return [...m.values(),...mine].filter(x=>!x.gone&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(x.c||'')).map(x=>{const left=Math.round((num(x.c)-n)/DAY),open=now<=Date.parse(x.c+':59+07:00');return{...x,left,open,fresh:isD(x.p)&&open&&n-num(x.p)<=14*DAY&&n>=num(x.p)}})};
+const inTab=(x,k)=>k=='all'||(k=='open'?x.open:k=='shut'?!x.open:k=='new'?x.fresh:stars.includes(x.id));
+const approx=d=>d>=45?`ประมาณ ${Math.round(d/30.4*2)/2} เดือน`:d>=14?`ประมาณ ${Math.round(d/7)} สัปดาห์`:d==0?'ปิดรับวันนี้':'ใกล้ปิดรับ';
+const unseen=all=>sub?.on?all.filter(x=>x.open&&typeof x.added=='string'&&Date.parse(x.added)>Date.parse(sub.seen)&&(!sub.ags?.length||sub.ags.includes(x.a))):[];
+const row=(x,max)=>{const hot=x.open&&x.left<=14,st=stars.includes(x.id);return `<li class="${x.open?hot?'hot':'':'shut'}">${x.open?`<div class="lane"><i style="width:${Math.max(0,x.left/max*100)}%"></i></div>`:''}<div class="row">
+<div class="d">${x.open?`<b>${x.left}</b><span>วัน</span><small>${approx(x.left)}</small>`:`<b>ปิดแล้ว</b><small>${x.left==0?'วันนี้':-x.left+' วันก่อน'}</small>`}</div>
+<div class="body"><h2>${x.fresh?'<span class="tag">เพิ่งประกาศ</span>':''}${E(x.t)}</h2>
+<dl class="f"><div><dt>หน่วยงาน</dt><dd>${E(x.a)}</dd></div><div><dt>ปิดรับ</dt><dd>${show(x.c)} เวลา ${E(x.c.slice(11,16).replace(':','.'))} น.</dd></div>${isD(x.p)?`<div><dt>ประกาศ</dt><dd>${show(x.p)}</dd></div>`:''}${x.b?`<div><dt>วงเงิน</dt><dd>${E(x.b)}</dd></div>`:''}</dl>
+${x.n?`<p>${E(x.n)}</p>`:''}${x.w?`<p class="warn">ต้องยืนยันวันปิด: ${E(x.w)}</p>`:''}
+<div class="act">${/^https:\/\//.test(x.u||'')?`<a href="${E(x.u)}">${E(x.s||'เปิดประกาศ')}</a>`:''}${x.own?`<button data-e="${E(x.id)}">แก้ไข</button>`:''}</div></div>
+<button class="star" data-s="${E(x.id)}" aria-pressed="${st}" aria-label="ติดตาม ${E(x.t)}" title="ติดตาม"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></li>`};
+// ย่อขยายตัวอักษรส่วนหัวให้แต่ละบรรทัดพอดีหนึ่งแถว
+const fit=()=>{for(const e of document.querySelectorAll('.fit')){const m=+e.dataset.m,p=e.parentElement,c=getComputedStyle(p),w=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);e.style.fontSize=m+'px';const k=e.getBoundingClientRect().width;if(k>w)e.style.fontSize=Math.floor(m*w/k*20-1)/20+'px'}
+// แนวนอน: สองแถวข้างโลโก้ต้องสูงไม่เกินโลโก้
+const t=document.querySelector('.tt'),L=document.querySelector('.top img');if(getComputedStyle(t).gridRowStart=='1'){const k=L.clientHeight/t.offsetHeight;if(k<1)for(const e of t.children)e.style.fontSize=Math.floor(parseFloat(e.style.fontSize)*k*20-1)/20+'px'}};
+const draw=()=>{const all=calc(),op=all.filter(x=>x.open);
+$('today').textContent=th.format(today()).replace(/พ\.ศ\.\s*/,'');
+$('nOpen').textContent=op.length;$('nNew').textContent=op.filter(x=>x.fresh).length;$('nSoon').textContent=op.filter(x=>x.left<=14).length;
+for(const b of $('tabs').children){const k=b.dataset.k;b.setAttribute('aria-pressed',k==tab);b.textContent=`${TABS.find(t=>t[0]==k)[1]} ${all.filter(x=>inTab(x,k)).length}`}
+const fr=unseen(all);$('fresh').hidden=!fr.length;$('freshT').innerHTML=fr.length?`<b>มีประกาศใหม่ ${fr.length} รายการตั้งแต่คุณเปิดครั้งก่อน</b><ul>${fr.slice(0,5).map(x=>`<li>${E(x.a)}: ${E(x.t)} (เหลือ ${x.left} วัน)</li>`).join('')}</ul>${fr.length>5?`และอีก ${fr.length-5} รายการ`:''}`:'';
+$('sub').textContent=sub?.on?'Subscribed':'Subscribe';$('sub').setAttribute('aria-pressed',!!sub?.on);
+const ags=[...new Set(all.map(x=>String(x.a)))].sort((a,b)=>a.localeCompare(b,'th')),cur=$('ag').value;
+const opts=ags.map(a=>`<option value="${E(a)}">${E(a)}</option>`).join('');
+if($('agl').innerHTML!=opts){$('agl').innerHTML=opts}
+if($('ag').options.length-1!=ags.length||ags.some((a,i)=>$('ag').options[i+1].value!=a)){$('ag').innerHTML='<option value="">ทุกหน่วยงาน</option>'+opts;$('ag').value=ags.includes(cur)?cur:''}
+const q=$('q').value.trim().toLowerCase(),ag=$('ag').value,s=$('so').value=='a'?-1:1;
+const v=all.filter(x=>inTab(x,tab)&&(!ag||x.a==ag)&&(!q||[x.t,x.a,x.n,x.b].join(' ').toLowerCase().includes(q))).sort((a,b)=>s*(Date.parse(b.c+'Z')-Date.parse(a.c+'Z')));
+const max=Math.max(1,...op.map(x=>x.left));
+$('list').innerHTML=v.map(x=>row(x,max)).join('');$('none').hidden=v.length>0};
+$('tabs').innerHTML=TABS.map(t=>`<button data-k="${t[0]}"></button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;draw()}};
+for(const i of['q','ag','so'])$(i).addEventListener('input',draw);
+const say=m=>{$('msg').textContent=m;$('msg').hidden=!m};
+const F={t:'f-t',a:'f-a',b:'f-b',p:'f-p',u:'f-u',n:'f-n'};
+const open=x=>{edit=x?.id||null;$('dt').textContent=x?'แก้ไขประกาศ':'เพิ่มประกาศ';for(const k in F)$(F[k]).value=x?.[k]||'';$('f-c').value=x?x.c.slice(0,10):'';$('f-h').value=x?x.c.slice(11,16):'16:30';$('del').hidden=!x;$('del').textContent='ลบประกาศนี้';say('');$('dlg').showModal()};
+$('add').onclick=()=>open();$('cancel').onclick=()=>$('dlg').close();
+$('list').onclick=e=>{const s=e.target.closest('[data-s]'),b=e.target.closest('[data-e]');
+if(s){const i=s.dataset.s;stars=stars.includes(i)?stars.filter(x=>x!=i):[...stars,i];try{localStorage.setItem('grant-stars',JSON.stringify(stars))}catch{}draw();[...document.querySelectorAll('[data-s]')].find(x=>x.dataset.s==i)?.focus()}
+if(b){const x=mine.find(m=>m.id==b.dataset.e);if(x)open(x)}};
+const keep=async v=>{if(db&&uid)await db.doc('data/users/'+uid+'/sub').set(v);else localStorage.setItem('grant-sub',JSON.stringify(v));sub=v;draw()};
+const serr=m=>{$('sm').textContent=m;$('sm').hidden=!m};
+$('sub').onclick=()=>{const ags=[...new Set([...calc().map(x=>String(x.a)),...(sub?.ags||[])])].sort((a,b)=>a.localeCompare(b,'th'));
+$('sa').innerHTML='<legend>เลือกหน่วยงาน (ไม่เลือก = ทุกหน่วยงาน)</legend>'+ags.map((a,i)=>`<label><input type="checkbox" id="sa${i}" value="${E(a)}"${sub?.on&&sub.ags?.includes(a)?' checked':''}>${E(a)}</label>`).join('');
+$('sok').textContent=sub?.on?'บันทึก':'Subscribe';$('un').hidden=!sub?.on;serr('');$('sd').showModal()};
+$('sx').onclick=()=>$('sd').close();
+const doSub=async v=>{try{await keep(v);$('sd').close()}catch{serr('บันทึกไม่สำเร็จ ลองอีกครั้ง')}};
+$('sf').onsubmit=e=>{e.preventDefault();doSub({on:true,ags:[...$('sa').querySelectorAll(':checked')].map(i=>i.value),seen:sub?.on?sub.seen:new Date().toISOString()})};
+$('un').onclick=()=>doSub({on:false,ags:[],seen:new Date().toISOString()});
+$('ack').onclick=async()=>{try{await keep({...sub,seen:new Date().toISOString()})}catch{$('ack').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง'}};
+try{sub=JSON.parse(localStorage.getItem('grant-sub'))}catch{}
+const NO='เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก';
+$('fm').onsubmit=async e=>{e.preventDefault();if(!db)return say(NO);
+const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.c=$('f-c').value+'T'+$('f-h').value;
+$('save').disabled=true;try{const id=edit||'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await db.doc('calls/'+id).set(o);$('dlg').close()}catch{say('บันทึกไม่สำเร็จ ลองอีกครั้ง')}$('save').disabled=false};
+$('del').onclick=async()=>{if($('del').textContent!='กดอีกครั้งเพื่อลบ'){$('del').textContent='กดอีกครั้งเพื่อลบ';return}if(!db)return say(NO);try{await db.doc('calls/'+edit).delete();$('dlg').close()}catch{say('ลบไม่สำเร็จ ลองอีกครั้ง')}};
+draw();fit();const fro=new ResizeObserver(fit);fro.observe($('hw'));document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',fit);setInterval(()=>{if(!document.hidden&&!$('list').contains(document.activeElement))draw()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+const c=window.GRANTS?.checked;if(isD(c))$('chk').textContent=show(c);
+const LK='grant-calls',load=()=>{try{const v=JSON.parse(localStorage.getItem(LK));return Array.isArray(v)?v:[]}catch{return[]}};
+const put=v=>{localStorage.setItem(LK,JSON.stringify(v));mine=v.map(x=>({...x,own:true}));draw()};
+db={doc:p=>{const id=p.split('/')[1];return{set:async o=>put([...load().filter(x=>x.id!=id),{...o,id}]),delete:async()=>put(load().filter(x=>x.id!=id))}}};
+mine=load().map(x=>({...x,own:true}));draw();
+const COL={'รหัส':'id','ชื่อทุน':'t','หน่วยงาน':'a','วงเงิน':'b','รายละเอียด':'n','คำเตือน':'w','วันที่ประกาศ':'p','วันเวลาปิดรับ':'c','ลิงก์':'u','ข้อความลิงก์':'s','เพิ่มเมื่อ':'added','ซ่อน':'gone'};
+const pad=n=>String(n).padStart(2,'0');
+const txt=c=>{const v=c?.v;if(v==null)return'';const m=/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?/.exec(v);return m?`${m[1]}-${pad(+m[2]+1)}-${pad(m[3])}${m[4]!=null?` ${pad(m[4])}:${pad(m[5])}`:''}`:String(v).trim()};
+// Google ตอบผ่าน google.visualization.Query.setResponse หรือชื่อที่ระบุใน responseHandler จึงรับไว้ทั้งสองทาง แล้วแยกแท็บจากหัวคอลัมน์
+const FN={},got=d=>{if(d?.status=='error'||!d?.table)return;FN[d.table.cols.some(c=>(c.label||'').trim()=='ชื่อทุน')?'grants':'status']?.(d.table)};
+window.onSheet=got;const gq=((window.google??={}).visualization??={}).Query??={};gq.setResponse=got;
+const sheet=(name,fn)=>{FN[name]=fn;const e=document.createElement('script');e.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json;responseHandler:onSheet&headers=1&sheet=${name}&_=${Date.now()}`;e.onload=e.onerror=()=>e.remove();document.head.append(e)};
+const pull=()=>{
+sheet('grants',t=>{const k=t.cols.map(c=>COL[(c.label||'').trim()]),old=new Map(BASE.map(x=>[x.id,x]));
+const rows=t.rows.map(r=>{const o={};r.c.forEach((c,i)=>{if(k[i])o[k[i]]=txt(c)});
+if(!o.t)return null;o.id=o.id||'r-'+o.t.slice(0,40);let c=(o.c||'').replace(' ','T');if(/^\d{4}-\d\d-\d\d$/.test(c))c+='T23:59';o.c=c.slice(0,16)||old.get(o.id)?.c||'';o.p=o.p||old.get(o.id)?.p||'';return o}).filter(Boolean);
+if(rows.length){BASE=rows;draw()}});
+sheet('status',t=>{const v={};for(const r of t.rows)v[txt(r.c[0])]=txt(r.c[1]);if(isD(v['ตรวจล่าสุด']))$('chk').textContent=show(v['ตรวจล่าสุด']);hunt(v['เว็บค้นล่าสุด'],v['ลิงก์สคริปต์'])})};
+// ผู้เข้าชมคนแรกของวันสั่งให้ Apps Script ค้นประกาศใหม่ แล้วบันทึกลงชีต
+let asked='';
+const hunt=(last,url)=>{const d=bkk.format(new Date());if(last==d||asked==d||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url||''))return;asked=d;
+const n=$('hunt'),e=document.createElement('script'),end=m=>{n.textContent=m;if(m)setTimeout(()=>{n.textContent=''},12000);e.remove()};
+n.textContent='กำลังค้นหาประกาศทุนใหม่ของวันนี้…';
+window.onHunt=r=>{if(r?.ran){pull();end(r.added>0?`เพิ่มทุนใหม่ ${Number(r.added)} รายการแล้ว`:'ค้นแล้ว วันนี้ยังไม่มีทุนใหม่')}else end('')};
+e.onerror=()=>end('');e.src=url+'?callback=onHunt&_='+Date.now();document.head.append(e);setTimeout(()=>{if(n.textContent.startsWith('กำลัง'))n.textContent=''},9e4)};
+pull();setInterval(()=>{if(!document.hidden)pull()},36e5);
+}
+</script>
+</body>
+</html>
